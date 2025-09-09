@@ -1,0 +1,6 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Disallow:
+
+# allow search engine to discover sitemap
+Sitemap: https://example.com/sitemap.xml

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云腿月饼溯源之旅 - 中秋·寻味云腿</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E63946',      // 中秋红
+                        secondary: '#FFB703',    // 月光黄
+                        accent: '#FB8500',       // 暖橙色
+                        dark: '#1D3557',         // 夜空蓝
+                        light: '#F1FAEE',        // 米色
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .bg-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffb703' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            }
+            .moon-animation {
+                animation: moonOrbit 20s linear infinite;
+            }
+            @keyframes moonOrbit {
+                0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+                100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+            }
+            .float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+                100% { transform: translateY(0px); }
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light bg-pattern text-dark">
+    <!-- 导航栏 -->
+    <nav class="bg-dark/90 text-light shadow-md fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-moon-o text-secondary text-2xl"></i>
+                <span class="font-serif font-bold text-xl md:text-2xl">云腿月饼溯源</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#origin" class="hover:text-secondary transition-colors">食材密码</a>
+                <a href="#craftsmanship" class="hover:text-secondary transition-colors">工艺探秘</a>
+                <a href="#quality" class="hover:text-secondary transition-colors">品质保障</a>
+                <a href="#nutrition" class="hover:text-secondary transition-colors">营养美味</a>
+            </div>
+            <button class="md:hidden text-light focus:outline-none" id="menuToggle">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-dark/95 py-2 px-4 shadow-lg">
+            <div class="flex flex-col space-y-3 pb-3">
+                <a href="#origin" class="hover:text-secondary transition-colors">食材密码</a>
+                <a href="#craftsmanship" class="hover:text-secondary transition-colors">工艺探秘</a>
+                <a href="#quality" class="hover:text-secondary transition-colors">品质保障</a>
+                <a href="#nutrition" class="hover:text-secondary transition-colors">营养美味</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark/80 to-dark/40 z-10"></div>
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://picsum.photos/id/431/1920/1080'); filter: brightness(0.7);"></div>
+        
+        <!-- 装饰性月亮 -->
+        <div class="absolute top-1/4 right-10 w-20 h-20 md:w-32 md:h-32 rounded-full bg-secondary/80 moon-animation z-0"></div>
+        
+        <div class="container mx-auto px-4 relative z-20">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="font-serif font-bold text-[clamp(2rem,5vw,3.5rem)] text-light mb-6 text-shadow leading-tight">
+                    云腿月饼溯源之旅
+                </h1>
+                <p class="text-[clamp(1.1rem,3vw,1.5rem)] text-light/90 mb-8 text-shadow">
+                    中秋·寻味云腿
+                </p>
+                <a href="#origin" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-xl">
+                    开始探索 <i class="fa fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 装饰性月饼图形 -->
+        <div class="hidden md:block absolute bottom-10 left-10 w-16 h-16 md:w-24 md:h-24 rounded-full bg-secondary/30 float"></div>
+        <div class="hidden md:block absolute top-20 left-1/4 w-12 h-12 md:w-16 md:h-16 rounded-full bg-primary/20 float" style="animation-delay: 2s"></div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- 引言部分 -->
+        <section class="max-w-3xl mx-auto text-center mb-16">
+            <p class="text-lg md:text-xl leading-relaxed">
+                中秋佳节，月色皎洁，正是阖家团圆、共享美食之时。云腿月饼，作为中秋餐桌上的经典美味，承载着人们对团圆的期盼与对传统风味的眷恋。现在，就让我们开启一场云腿月饼的溯源之旅，探寻这枚小小月饼背后的故事。
+            </p>
+        </section>
+
+        <!-- 食材密码 -->
+        <section id="origin" class="mb-20 scroll-mt-20">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/292/800/600" alt="云腿月饼食材展示" class="rounded-xl shadow-lg w-full h-auto transform transition duration-500 hover:scale-[1.02]">
+                </div>
+                <div class="md:w-1/2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white mr-4">
+                            <i class="fa fa-leaf text-xl"></i>
+                        </div>
+                        <h2 class="font-serif font-bold text-3xl md:text-4xl text-dark">月饼之源：食材密码</h2>
+                    </div>
+                    <p class="text-lg mb-6">云腿月饼的灵魂，在于那醇厚的云腿与酥香的饼皮。</p>
+                    
+                    <div class="space-y-5">
+                        <div class="bg-white p-5 rounded-lg shadow-md border-l-4 border-primary hover:shadow-lg transition-shadow">
+                            <h3 class="font-bold text-xl mb-2 flex items-center">
+                                <i class="fa fa-check-circle text-primary mr-2"></i>云腿丁
+                            </h3>
+                            <p>精选云南本地优质火腿，经传统工艺腌制，火腿中蛋白质等营养成分丰富，从配料表可知，云腿丁含量≥11%，每一口都能感受到火腿的咸香与醇厚。</p>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-lg shadow-md border-l-4 border-secondary hover:shadow-lg transition-shadow">
+                            <h3 class="font-bold text-xl mb-2 flex items-center">
+                                <i class="fa fa-check-circle text-secondary mr-2"></i>小麦粉
+                            </h3>
+                            <p>选用优质小麦研磨而成，为饼皮提供了扎实的基础，造就了酥松的口感。</p>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-lg shadow-md border-l-4 border-accent hover:shadow-lg transition-shadow">
+                            <h3 class="font-bold text-xl mb-2 flex items-center">
+                                <i class="fa fa-check-circle text-accent mr-2"></i>其他配料
+                            </h3>
+                            <p>白砂糖带来清甜，食用猪油让饼皮更加酥润，蜂蜜增添了一丝温润的甜香，还有碳酸氢铵、碳酸氢钠等，助力饼皮形成独特的风味与质地。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工艺探秘 -->
+        <section id="craftsmanship" class="mb-20 scroll-mt-20">
+            <div class="flex flex-col md:flex-row-reverse items-center gap-10">
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/431/800/600" alt="云腿月饼制作工艺" class="rounded-xl shadow-lg w-full h-auto transform transition duration-500 hover:scale-[1.02]">
+                </div>
+                <div class="md:w-1/2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-dark mr-4">
+                            <i class="fa fa-fire text-xl"></i>
+                        </div>
+                        <h2 class="font-serif font-bold text-3xl md:text-4xl text-dark">匠心制作：工艺探秘</h2>
+                    </div>
+                    
+                    <p class="text-lg mb-8">云腿月饼采用热加工工艺，每一个环节都凝聚着匠人的心血。</p>
+                    
+                    <div class="relative">
+                        <!-- 时间线 -->
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary/30 ml-3"></div>
+                        
+                        <div class="space-y-8 relative">
+                            <div class="flex">
+                                <div class="mr-5 flex flex-col items-center">
+                                    <div class="w-7 h-7 rounded-full bg-secondary flex items-center justify-center z-10">
+                                        <i class="fa fa-check text-dark text-sm"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                                    <h3 class="font-bold text-lg mb-1">食材挑选</h3>
+                                    <p>严格筛选优质云腿与其他原材料，确保每一种食材都达到最佳品质标准。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="mr-5 flex flex-col items-center">
+                                    <div class="w-7 h-7 rounded-full bg-secondary flex items-center justify-center z-10">
+                                        <i class="fa fa-check text-dark text-sm"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                                    <h3 class="font-bold text-lg mb-1">馅料调配</h3>
+                                    <p>按照传统配方精确配比，将云腿丁与其他配料完美融合，形成独特风味。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="mr-5 flex flex-col items-center">
+                                    <div class="w-7 h-7 rounded-full bg-secondary flex items-center justify-center z-10">
+                                        <i class="fa fa-check text-dark text-sm"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                                    <h3 class="font-bold text-lg mb-1">饼皮擀制</h3>
+                                    <p>云腿月饼的饼皮通常是用面粉、猪油（或黄油）、糖和少量水揉制成酥性面团，经分剂、擀皮后包裹云腿馅料制成。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="mr-5 flex flex-col items-center">
+                                    <div class="w-7 h-7 rounded-full bg-secondary flex items-center justify-center z-10">
+                                        <i class="fa fa-check text-dark text-sm"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                                    <h3 class="font-bold text-lg mb-1">烘焙把控</h3>
+                                    <p>精准控制烘焙温度与时间，让月饼呈现出完美的色泽与口感。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-8 text-lg">昆明金桂坊饼业有限公司的师傅们秉持着传统工艺，只为呈现出最正宗的云腿月饼风味。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 品质保障 -->
+        <section id="quality" class="mb-20 scroll-mt-20">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-dark flex items-center justify-center text-secondary mr-4">
+                        <i class="fa fa-shield text-xl"></i>
+                    </div>
+                    <h2 class="font-serif font-bold text-3xl md:text-4xl text-dark">品质保障：溯源关键</h2>
+                </div>
+                <p class="text-lg max-w-3xl mx-auto">每一枚云腿月饼都经过严格的质量管控，从生产到储存，全程保障您的食用安全与美味体验。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/145/600/400" alt="生产企业" class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-3 text-primary">生产者</h3>
+                        <p class="mb-4">昆明金桂坊饼业有限公司，拥有食品生产许可证（SC12453011123755），以专业的生产技术与严格的品质管理，确保每一枚月饼的品质。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fa fa-certificate text-accent mr-2"></i>
+                            <span>食品生产许可认证</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/42/600/400" alt="产地环境" class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-3 text-secondary">委托方与产地</h3>
+                        <p class="mb-4">由云南昇觅科技信息有限公司委托生产，产自云南省昆明市，依托云南独特的地理环境与食材资源，赋予云腿月饼地道的云南风味。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fa fa-map-marker text-accent mr-2"></i>
+                            <span>云南省昆明市</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/292/600/400" alt="储存方式" class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-3 text-accent">储存与保质</h3>
+                        <p class="mb-4">保质期45天，需在清洁卫生、阴凉通风、干燥无异味处贮存，开封后请立即食用或冷藏，这样才能让月饼保持最佳的口感与风味。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fa fa-calendar text-accent mr-2"></i>
+                            <span>保质期45天</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 营养与美味 -->
+        <section id="nutrition" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center text-white mr-4">
+                            <i class="fa fa-cutlery text-xl"></i>
+                        </div>
+                        <h2 class="font-serif font-bold text-3xl md:text-4xl text-dark">营养与美味：中秋佳选</h2>
+                    </div>
+                    
+                    <p class="text-lg mb-6">云腿月饼不仅美味可口，还富含多种营养成分，是中秋团圆时刻的理想选择。</p>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                        <h3 class="font-bold text-xl mb-4 text-center">营养成分表（每100克）</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+                                <span class="font-medium">能量</span>
+                                <span class="text-dark">1917千焦</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+                                <span class="font-medium">蛋白质</span>
+                                <span class="text-dark">9.4克</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+                                <span class="font-medium">脂肪</span>
+                                <span class="text-dark">24.2克</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+                                <span class="font-medium">碳水化合物</span>
+                                <span class="text-dark">50.7克</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+                                <span class="font-medium">钠</span>
+                                <span class="text-dark">420毫克</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium text-green-600">反式脂肪（酸）</span>
+                                <span class="font-medium text-green-600">0克</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-lg">在中秋团圆宴上，与家人分享这枚美味又有营养的云腿月饼，共享团圆的幸福滋味。</p>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/431/800/600" alt="云腿月饼与中秋团圆" class="rounded-xl shadow-lg w-full h-auto transform transition duration-500 hover:scale-[1.02]">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-light py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start mb-4">
+                        <i class="fa fa-moon-o text-secondary text-2xl mr-2"></i>
+                        <span class="font-serif font-bold text-xl">云腿月饼溯源</span>
+                    </div>
+                    <p class="text-light/70 max-w-md">中秋月圆，饼香情浓。通过这场溯源之旅，我们不仅了解了云腿月饼的食材、工艺与品质保障，更能在品尝它的那一刻，感受到中秋的团圆与美好。</p>
+                </div>
+                
+                <div class="flex flex-col items-center md:items-end">
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-light/10 flex items-center justify-center hover:bg-secondary hover:text-dark transition-colors">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-light/10 flex items-center justify-center hover:bg-secondary hover:text-dark transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-light/10 flex items-center justify-center hover:bg-secondary hover:text-dark transition-colors">
+                            <i class="fa fa-phone"></i>
+                        </a>
+                    </div>
+                    <p class="text-light/70 text-sm">© 2023 云腿月饼溯源平台 版权所有</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 导航栏滚动效果
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('py-2', 'bg-dark');
+                nav.classList.remove('py-3', 'bg-dark/90');
+            } else {
+                nav.classList.add('py-3', 'bg-dark/90');
+                nav.classList.remove('py-2', 'bg-dark');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部按钮
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 图片加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.classList.add('opacity-0', 'transition-opacity', 'duration-700');
+                img.onload = () => {
+                    img.classList.remove('opacity-0');
+                    img.classList.add('opacity-100');
+                };
+                // 如果图片已经缓存
+                if (img.complete) {
+                    img.classList.remove('opacity-0');
+                    img.classList.add('opacity-100');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
